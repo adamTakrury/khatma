@@ -17,8 +17,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:Hafs;src:url(src/hafs.woff2) format("woff2");font-display:block}
-:root{--bg:#fbf7ec;--bar:#f3ecd9;--ink:#1c1a15;--soft:#6d6249;--acc:#0f5a3c;--on:#fff;--line:#dfd3b6;--card:#fffdf6;--img:none}
-.night{--bg:#0d1411;--bar:#131d18;--ink:#ece4cf;--soft:#a99f86;--acc:#d9b45f;--on:#14110a;--line:#26342c;--card:#15201a;--img:invert(.91) sepia(.18)}
+:root{color-scheme:only light;--bg:#fff;--bar:#e9f1ec;--ink:#000;--soft:#3f4a44;--acc:#0b5a3a;--on:#fff;--line:#8fae9d;--card:#fff;--img:none}
+:root.night{color-scheme:only dark;--bg:#0f0f0f;--bar:#1f1f1f;--ink:#f0f0f0;--soft:#c9c9c9;--acc:#ffd166;--on:#000;--line:#6b6b6b;--card:#303030;--img:invert(.94)}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:"Readex Pro",Tahoma,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
@@ -31,7 +31,7 @@ header select option{color:#111;background:#fff}
 .pill{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--card);cursor:pointer;font-size:15px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 #bar{height:4px;background:var(--line)}#bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
 main{flex:1;min-height:0;overflow:auto;position:relative;-webkit-overflow-scrolling:touch}
-.pg img{display:block;width:100%;height:auto;aspect-ratio:1260/2038;filter:var(--img)}
+.pg img{display:block;width:100%;height:auto;aspect-ratio:auto 1180/2038;filter:var(--img)}
 .num{text-align:center;color:var(--soft);font-size:14px;padding:4px 0 10px}
 #nav{display:flex;gap:6px;padding:5px 8px;padding-bottom:max(5px,env(safe-area-inset-bottom));background:var(--bar);border-top:1px solid var(--line)}
 #nav button{flex:1;min-height:50px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap}
@@ -43,10 +43,11 @@ main{flex:1;min-height:0;overflow:auto;position:relative;-webkit-overflow-scroll
 .swipe::-webkit-scrollbar{display:none}
 .swipe>*{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;height:100%;overflow-y:auto}
 .swipe .pg,.story .pg{display:flex;flex-direction:column;align-items:center;justify-content:center}
-.swipe .pg img,.story .pg img{width:min(100%,calc((100dvh - 146px)*.618));flex:none}
+.swipe .pg img,.story .pg img{width:min(100%,calc((100dvh - 146px)*.6));flex:none}
+.full header,.full #bar,.full #nav{display:none}.full .swipe .num{display:none}
 /* 2 scroll, 5 prayers */
 .swipe .num{padding:0;font-size:12px;line-height:18px}
-.flow .pg{max-width:640px;margin:auto;padding:6px 4px 0}
+.flow .pg{max-width:760px;margin:auto;padding:4px 0 0}
 .flow .pg+.pg{border-top:1px solid var(--line)}
 /* 3 large text */
 .text .pg{max-width:760px;margin:auto;padding:10px 18px 0;font-family:Hafs;font-size:var(--fs,34px);line-height:2.05}
@@ -80,7 +81,7 @@ dialog canvas{position:absolute;inset:0;width:100%;height:100%}dialog>div>*:not(
 dialog h2{font-size:clamp(28px,8vw,44px);line-height:1.5;color:#f0cd7a;text-wrap:balance;max-width:16em}
 dialog p{font-size:18px;line-height:1.7}
 dialog .big{background:#f0cd7a;color:#1a1405}
-@media(max-height:500px){.swipe .pg{justify-content:flex-start}.swipe .pg img{width:min(100%,640px)}#nav button{min-height:44px;flex-direction:row;gap:6px}}
+@media(max-height:500px){.swipe .pg{justify-content:flex-start}.swipe .pg img{width:min(100%,680px)}#nav button{min-height:44px;flex-direction:row;gap:6px}}
 </style>
 </head>
 <body>
@@ -99,7 +100,7 @@ dialog .big{background:#f0cd7a;color:#1a1405}
 <section id="start">
   <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M62 8A44 44 0 1 0 92 62 36 36 0 1 1 62 8Z" fill="#f0cd7a"/></svg>
   <h1>ختمة حتى رمضان</h1><p></p>
-  <button class="big" id="go"></button><button id="inst" hidden>تثبيت على الشاشة الرئيسية</button><p id="tip" role="status"></p>
+  <button class="big" id="go"></button><button id="inst" hidden>تثبيت على الشاشة الرئيسية</button><p id="tip" role="status">اضغط على الصفحة لتكبيرها على كل الشاشة</p>
 </section>
 <dialog id="fin"><div><canvas></canvas><h2></h2><p></p><button class="big">الحمد لله</button></div></dialog>
 <script src="finish.js"></script>
@@ -124,12 +125,19 @@ const ic=d=>`<svg viewBox="0 0 24 24">${d}</svg>`, ICON={
   sun:ic('<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>'),
   flip:ic('<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>'),
   down:ic('<path d="M12 3v17M6 14l6 6 6-6"/>')};
-function night(on){document.body.classList.toggle('night',on);$('#mode').innerHTML=on?ICON.sun+'<span>نهار</span>':ICON.moon+'<span>ليل</span>'}
+function night(on){document.documentElement.classList.toggle('night',on);$('#mode').innerHTML=on?ICON.sun+'<span>نهار</span>':ICON.moon+'<span>ليل</span>'}
 let isNight=store.get('night',now.getHours()>=18||now.getHours()<5);night(isNight);
 $('#mode').onclick=()=>{night(isNight=!isNight);store.set('night',isNight)};
 function mark(i){at=i;store.set('at'+day,i);$('#count').textContent=`${i+1} من ${N}`;$('#bar i').style.width=(i+1)/N*100+'%'}
 
-const img=i=>`<section class="pg" data-i="${i}"><img src="p/${String(first+i).padStart(3,0)}.webp" loading="lazy" width="1260" height="2038" alt="صفحة ${first+i} من المصحف"><div class="num">${first+i}</div></section>`;
+const img=i=>`<section class="pg" data-i="${i}"><img src="m/${String(first+i).padStart(3,0)}.webp" loading="lazy" width="1180" height="2038" alt="صفحة ${first+i} من المصحف"><div class="num">${first+i}</div></section>`;
+// fill the screen: use the whole width, and let height flex a little (-6% to +7%) instead of leaving empty space
+function fit(){if(!m.matches('.swipe,.story')||innerHeight<=500){m.querySelectorAll('.pg img').forEach(i=>i.removeAttribute('style'));return}
+  const w=Math.min(m.clientWidth,900),h=m.clientHeight-(m.matches('.story')?46:document.body.classList.contains('full')?0:20);
+  m.querySelectorAll('.pg img').forEach(i=>{if(!i.naturalWidth)return;const k=i.naturalHeight/i.naturalWidth,W=Math.min(w,h/(k*.94)),H=Math.min(h,W*k*1.07);i.style.cssText=`width:${W}px;height:${H}px`})}
+m.addEventListener('load',fit,true);
+// a tap on the page hides or shows the bars
+m.addEventListener('click',e=>{if(V<3&&e.target.closest('.pg')){const k=at;document.body.classList.toggle('full');fit();jump(k)}});
 const end=()=>`<section class="end"><h2>وصلت لآخر ورد اليوم</h2><p>${N} صفحة، من ${first} إلى ${last}</p><button class="big" onclick="finish()">خلّصت</button></section>`;
 let tick;
 function track(){m.onscroll=()=>{tick||=requestAnimationFrame(()=>{tick=0;const r=m.getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)?.closest('[data-i]');if(e)mark(+e.dataset.i)})}}
@@ -151,7 +159,7 @@ const views={
     const show=()=>{const e=i==N;m.innerHTML=`<div id="segs">${pages().map(k=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`+(e?end():img(i))+
       `<button class="tap" style="right:0" aria-label="الصفحة السابقة"></button>`+(e?'':`<button class="tap" style="left:0" aria-label="الصفحة التالية"></button>`)+
       (store.get('hint')||e?'':'<div class="hint"><span>اضغط على اليسار للصفحة التالية</span></div>');
-      if(!e){mark(i);if(i<N-1)new Image().src=`p/${String(first+i+1).padStart(3,0)}.webp`}
+      if(!e){mark(i);if(i<N-1)new Image().src=`m/${String(first+i+1).padStart(3,0)}.webp`}
       const [p,n]=m.querySelectorAll('.tap');p.onclick=()=>go(-1);if(n)n.onclick=()=>go(1)};
     const go=s=>{store.set('hint',1);i=clamp(i+s,0,N);show()};
     onkeydown=e=>{if(e.key=='ArrowLeft')go(1);if(e.key=='ArrowRight')go(-1)};show()},
@@ -191,7 +199,7 @@ function fx(c,D,kind){
 V=pickV();
 // bottom bar: page buttons and the flip / scroll switch, remembered for the next days
 function bar(){$('#nav').classList.toggle('solo',V>2);$('#view').innerHTML=V==1?ICON.down+'<span>نزول</span>':ICON.flip+'<span>تقليب</span>';$('#view').setAttribute('aria-label',V==1?'التحويل للنزول':'التحويل للتقليب')}
-$('#view').onclick=()=>{V=3-V;store.set('v',V);q.delete('v');history.replaceState(0,'','?'+q);onkeydown=null;bar();views[V]();mark(at)};
+$('#view').onclick=()=>{V=3-V;store.set('v',V);q.delete('v');history.replaceState(0,'','?'+q);onkeydown=null;bar();views[V]();fit();mark(at)};
 const step=s=>{const r=m.getBoundingClientRect(),L=[...m.children],c=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)?.closest('section');L[clamp(L.indexOf(c)+s,0,L.length-1)].scrollIntoView({behavior:'smooth',block:'start',inline:'start'})};
 $('#next').onclick=()=>step(1);$('#prev').onclick=()=>step(-1);
 bar();mark(at);views[V]();
@@ -205,11 +213,11 @@ let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('#
 if(ios)$('#inst').hidden=false;
 $('#inst').onclick=()=>{if(ask){ask.prompt();ask=null;$('#inst').hidden=true}else $('#tip').textContent='من زر المشاركة بالمتصفح، اختار "إضافة إلى الشاشة الرئيسية". بعدها بيفتح مثل تطبيق.'};
 // the page box changes size when full screen starts or the phone turns: stay on the same page
-addEventListener('resize',()=>{const k=at;setTimeout(()=>jump(k),150)});
+addEventListener('resize',()=>{const k=at;setTimeout(()=>{fit();jump(k)},150)});
 // save today's and tomorrow's pages, so both open without internet
 navigator.serviceWorker?.register('sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{
-  const c=await caches.open('khatma-1'),to=Math.min(604,last+(day==DAYS-1?19:15));
-  for(let p=first;p<=to;p++){const u=`p/${String(p).padStart(3,0)}.webp`;if(!await c.match(u))await c.add(u)}
+  const c=await caches.open('khatma-2'),to=Math.min(604,last+(day==DAYS-1?19:15));
+  for(let p=first;p<=to;p++){const u=`m/${String(p).padStart(3,0)}.webp`;if(!await c.match(u))await c.add(u)}
   document.body.dataset.offline='ready';
 }).catch(()=>{});
 // keep the screen on while reading
