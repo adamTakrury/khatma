@@ -23,8 +23,16 @@ try:
     g.tap("#prev"); g.wait_for_timeout(900); assert "2 من 15" in cnt(g),cnt(g)
     g.tap("#view"); g.wait_for_timeout(600); assert "2 من 15" in cnt(g) and g.locator("main.flow").count()==1; g.tap("#next"); g.wait_for_timeout(1200); assert "3 من 15" in cnt(g),cnt(g)
     g.goto(base+"?d=2"); g.wait_for_timeout(600); enter(g); assert g.locator("main.flow").count()==1,"remembers"; g.tap("#view"); g.wait_for_timeout(500); assert g.locator("main.swipe").count()==1
+    # completion bar and the + button, on the mushaf
+    g=page("?d=1"); g.evaluate("setDay(1)")
+    for _ in range(7): g.tap("#next"); g.wait_for_timeout(700)
+    assert g.locator("#bar i.on").count()==8 and g.locator("#bar i").count()==15 and "8 من 15 · ضايل 7 صفحات" in g.locator(".pg .num").nth(7).inner_text(); g.screenshot(path=S/"bar.png")
+    g.tap("#plus"); g.wait_for_selector("main.text .pg"); g.wait_for_timeout(700); assert "صفحة 8" in cnt(g),cnt(g); g.tap("#plus"); g.tap("#plus"); g.wait_for_timeout(400); assert "صفحة 8" in cnt(g); g.screenshot(path=S/"plus.png")
+    f=lambda:g.evaluate("parseFloat(getComputedStyle(m.querySelector('.pg')).fontSize)"); assert f()==42; g.tap("#next"); g.wait_for_timeout(1500); assert "صفحة 9" in cnt(g),cnt(g)
+    g.goto(base+"?d=2"); g.wait_for_timeout(900); enter(g); assert g.locator("main.text .pg").count()==15 and f()==42,"remembers size"
+    g.tap("#view"); assert f()==36; g.tap("#page"); g.wait_for_timeout(600); assert g.locator("main.swipe").count()==1; g.tap("#plus"); g.wait_for_timeout(500); g.tap("#view"); g.wait_for_timeout(600); assert g.locator("main.swipe").count()==1
     g=page("?d=1&v=2"); g.evaluate("m.querySelector('[data-i=\"6\"]').scrollIntoView()"); g.wait_for_timeout(500); assert "7 من 15" in cnt(g); g.screenshot(path=S/"v2.png")
-    g=page("?d=1&v=3"); g.wait_for_selector(".sura"); g.wait_for_timeout(400); g.evaluate("m.querySelector('[data-i=\"1\"]').scrollIntoView()"); g.wait_for_timeout(300); g.click("#size button"); g.wait_for_timeout(300); assert "2 من 15" in cnt(g); g.screenshot(path=S/"v3.png")
+    g=page("?d=1&v=3"); g.wait_for_selector(".sura"); g.wait_for_timeout(400); g.evaluate("m.querySelector('[data-i=\"1\"]').scrollIntoView()"); g.wait_for_timeout(300); g.click("#plus"); g.wait_for_timeout(300); assert "2 من 15" in cnt(g); g.screenshot(path=S/"v3.png")
     g=page("?d=1&v=4"); g.screenshot(path=S/"v4.png")
     for _ in range(15): g.click(".tap[style*=left]",position={"x":40,"y":300})
     g.click(".end .big"); g.wait_for_timeout(700); assert g.locator("#fin").is_visible(); g.screenshot(path=S/"fin.png")
@@ -34,7 +42,7 @@ try:
         g.click(".end .big")
         if k==1: g.screenshot(path=S/"v5b.png")
     assert g.locator("#fin").is_visible() and "15 صفحة" in g.inner_text("#fin p")
-    g=page("?d=40&v=1"); assert g.locator(".pg").count()==19 and "604" in g.locator(".pg .num").last.inner_text()
+    g=page("?d=40&v=1"); assert g.locator(".pg").count()==19 and "604" in g.locator(".pg img").last.get_attribute("alt") and "آخر صفحة" in g.locator(".pg .num").last.inner_text()
     g=page("?v=99"); assert g.locator(".pray").count()==5
     g=page("?d=1"); g.wait_for_selector("[data-offline=ready]",timeout=60000); g.context.set_offline(True); n=len(errs)
     g.goto(base+"?d=2"); g.wait_for_timeout(800); assert g.locator(".pg").count()==15 and g.evaluate("m.querySelector('img').naturalWidth")>1000,"offline"; g.screenshot(path=S/"offline.png"); del errs[n:]
