@@ -1,6 +1,6 @@
 // Offline reading: mushaf pages never change (cache first), everything else prefers the network.
 const C='khatma-1';
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','finish.js'])).then(()=>skipWaiting())));
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','finish.js','manifest.webmanifest','icon-192.png'])).then(()=>skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 const save=async(k,r)=>{if(r.ok)await (await caches.open(C)).put(k,r.clone());return r};
 self.addEventListener('fetch',e=>{
