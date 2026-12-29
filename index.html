@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ختمة حتى رمضان</title>
+<meta property="og:title" content="ختمة حتى رمضان">
+<meta property="og:description" content="15 صفحة اليوم. اضغط وابدأ القراءة.">
+<meta property="og:image" content="https://adamtakrury.github.io/khatma/og.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Hafs;src:url(src/hafs.woff2) format("woff2");font-display:block}
+:root{--bg:#fbf7ec;--bar:#f3ecd9;--ink:#1c1a15;--soft:#6d6249;--acc:#0f5a3c;--on:#fff;--line:#dfd3b6;--card:#fffdf6;--img:none}
+.night{--bg:#0d1411;--bar:#131d18;--ink:#ece4cf;--soft:#a99f86;--acc:#d9b45f;--on:#14110a;--line:#26342c;--card:#15201a;--img:invert(.91) sepia(.18)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Readex Pro",Tahoma,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+button,select,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:var(--bar);border-bottom:1px solid var(--line)}
+header select{appearance:none;background:none;border:0;font-weight:700;font-size:16px;padding:8px 2px;min-height:44px;text-decoration:underline dotted;text-underline-offset:5px}
+header select option{color:#111;background:#fff}
+#count{white-space:nowrap;color:var(--soft);font-size:15px;margin-inline-end:auto;font-variant-numeric:tabular-nums}
+.pill{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--card);cursor:pointer;font-size:15px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#bar{height:4px;background:var(--line)}#bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+main{flex:1;min-height:0;overflow:auto;position:relative;-webkit-overflow-scrolling:touch}
+.pg img{display:block;width:100%;height:auto;aspect-ratio:1260/2038;filter:var(--img)}
+.num{text-align:center;color:var(--soft);font-size:14px;padding:4px 0 10px}
+/* 1 swipe, 4 story */
+.swipe{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.swipe::-webkit-scrollbar{display:none}
+.swipe>*{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;height:100%;overflow-y:auto}
+.swipe .pg,.story .pg{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.swipe .pg img,.story .pg img{width:auto;max-width:100%;height:auto;max-height:calc(100% - 34px);padding:4px 6px 0}
+/* 2 scroll, 5 prayers */
+.flow .pg{max-width:640px;margin:auto;padding:6px 4px 0}
+.flow .pg+.pg{border-top:1px solid var(--line)}
+/* 3 large text */
+.text .pg{max-width:760px;margin:auto;padding:10px 18px 0;font-family:Hafs;font-size:var(--fs,34px);line-height:2.05}
+.text .num{font-family:"Readex Pro",Tahoma,sans-serif;border-bottom:1px solid var(--line);line-height:1.6}
+.sura{text-align:center;font:700 .62em/1.4 "Readex Pro",Tahoma,sans-serif;color:var(--acc);border-block:2px solid var(--acc);padding:.5em;margin:.6em 0 .2em}
+.basm{text-align:center}
+#size{position:sticky;bottom:0;display:flex;justify-content:center;gap:10px;padding:8px 8px max(8px,env(safe-area-inset-bottom));background:var(--bar);border-top:1px solid var(--line);z-index:3}
+/* 4 story */
+.story{overflow:hidden}.story .pg,.story .end{height:100%}
+#segs{display:flex;gap:3px;padding:6px 8px;position:absolute;inset:0 0 auto;z-index:3}#segs i{flex:1;height:4px;border-radius:2px;background:var(--line)}#segs i.on{background:var(--acc)}
+.tap{position:absolute;top:0;bottom:0;width:50%;background:none;border:0;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
+.hint{position:absolute;inset:auto 0 44px;text-align:center;z-index:3;pointer-events:none;font-weight:600}.hint span{background:var(--acc);color:var(--on);padding:10px 18px;border-radius:24px}
+/* 5 prayers */
+.home{max-width:520px;margin:auto;padding:22px 16px 40px}
+.home h1{font-size:26px;line-height:1.4}.home p{color:var(--soft);margin:4px 0 18px;line-height:1.7}
+.pray{display:flex;align-items:center;width:100%;min-height:76px;padding:12px 18px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;cursor:pointer;text-align:start;gap:14px}
+.pray b{font-size:20px;display:block}.pray small{color:var(--soft);font-size:15px}.pray em{margin-inline-start:auto;font-style:normal;font-weight:700;color:var(--acc)}
+.pray.next{background:var(--acc);border-color:var(--acc);color:var(--on)}.pray.next small,.pray.next em{color:inherit}
+.end{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:48px 20px 80px;text-align:center}
+.end h2{font-size:24px;line-height:1.5}.end p{color:var(--soft)}
+.big{min-height:60px;padding:0 40px;border:0;border-radius:30px;background:var(--acc);color:var(--on);font-size:20px;font-weight:700;cursor:pointer;position:relative;z-index:3}
+dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#08251a;color:#fff6dc}
+dialog>div{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:28px;text-align:center}
+dialog canvas{position:absolute;inset:0;width:100%;height:100%}dialog>div>*:not(canvas){position:relative}
+dialog h2{font-size:clamp(28px,8vw,44px);line-height:1.5;color:#f0cd7a;text-wrap:balance;max-width:16em}
+dialog p{font-size:18px;line-height:1.7}
+dialog .big{background:#f0cd7a;color:#1a1405}
+</style>
+</head>
+<body>
+<header>
+  <select id="day" aria-label="اختيار اليوم"></select><span id="count" aria-live="off"></span>
+  <a class="pill" id="pdf">PDF</a>
+  <button class="pill" id="mode"></button>
+</header>
+<div id="bar"><i></i></div>
+<main id="m" tabindex="-1"></main>
+<dialog id="fin"><div><canvas></canvas><h2></h2><p></p><button class="big">الحمد لله</button></div></dialog>
+<script src="finish.js"></script>
+<script>
+const DEFAULT_V=5, DAYS=40, START=Date.UTC(2026,11,30);
+const $=s=>document.querySelector(s), q=new URLSearchParams(location.search), m=$('#m');
+const store={get(k,d){try{return JSON.parse(localStorage['kh-'+k])}catch{return d}},set(k,v){try{localStorage['kh-'+k]=JSON.stringify(v)}catch{}}};
+const now=new Date(), today=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-START)/864e5)+1;
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const day=clamp(parseInt(q.get('d'))||today,1,DAYS), V=clamp(parseInt(q.get('v'))||DEFAULT_V,1,5);
+const first=(day-1)*15+1, last=day==DAYS?604:day*15, N=last-first+1;
+const span=d=>d==DAYS?19:15, pages=(a=0,b=N)=>Array.from({length:b-a},(_,i)=>a+i);
+let at=clamp(store.get('at'+day,0),0,N-1);
+
+// header
+$('#day').innerHTML=Array.from({length:DAYS},(_,i)=>`<option value="${i+1}">اليوم ${i+1} من ${DAYS}</option>`).join('');
+$('#day').value=day; $('#day').onchange=e=>{q.set('d',e.target.value);location.search=q};
+$('#pdf').href=`pdf/khatma-day-${String(day).padStart(2,0)}.pdf`;
+function night(on){document.body.classList.toggle('night',on);$('#mode').textContent=on?'نهار':'ليل'}
+let isNight=store.get('night',now.getHours()>=18||now.getHours()<5);night(isNight);
+$('#mode').onclick=()=>{night(isNight=!isNight);store.set('night',isNight)};
+function mark(i){at=i;store.set('at'+day,i);$('#count').textContent=`${i+1} من ${N}`;$('#bar i').style.width=(i+1)/N*100+'%'}
+
+const img=i=>`<section class="pg" data-i="${i}"><img src="p/${String(first+i).padStart(3,0)}.webp" loading="lazy" width="1260" height="2038" alt="صفحة ${first+i} من المصحف"><div class="num">${first+i}</div></section>`;
+const end=()=>`<section class="end"><h2>وصلت لآخر ورد اليوم</h2><p>${N} صفحة، من ${first} إلى ${last}</p><button class="big" onclick="finish()">خلّصت</button></section>`;
+let tick;
+function track(){m.onscroll=()=>{tick||=requestAnimationFrame(()=>{tick=0;const r=m.getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)?.closest('[data-i]');if(e)mark(+e.dataset.i)})}}
+const jump=i=>m.querySelector(`[data-i="${i}"]`)?.scrollIntoView({block:'start',inline:'start'});
+
+const views={
+ 1(){m.className='swipe';m.innerHTML=pages().map(img).join('')+end();jump(at);track();
+    onkeydown=e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(s)m.scrollBy({left:s*m.clientWidth,behavior:'smooth'})}},
+ 2(){m.className='flow';m.innerHTML=pages().map(img).join('')+end();jump(at);track()},
+ async 3(){m.className='text';
+    let t;try{const r=await fetch(`t/${day}.json`);if(!r.ok)throw 0;t=await r.json()}catch{m.innerHTML='<section class="end"><h2>ما قدرنا نحمّل النص</h2><button class="big" onclick="location.reload()">جرّب مرة ثانية</button></section>';return}
+    const bas='بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
+    m.innerHTML=pages().map(i=>`<section class="pg" data-i="${i}">`+t.verses.filter(v=>v[2]==first+i).map(([s,a,,x])=>(a==1?`<div class="sura">سورة ${t.names[s]}</div>`+(s!=1&&s!=9?`<div class="basm">${bas}</div>`:''):'')+x+' ').join('')+`<div class="num">${first+i}</div></section>`).join('')+end()+
+      '<div id="size"><button class="pill" aria-label="تكبير الخط">أ +</button><button class="pill" aria-label="تصغير الخط">أ −</button></div>';
+    let fs=store.get('fs',34);const set=n=>{const k=at;fs=clamp(n,24,64);m.style.setProperty('--fs',fs+'px');store.set('fs',fs);jump(k)};
+    const [b,s]=m.querySelectorAll('#size button');b.onclick=()=>set(fs+4);s.onclick=()=>set(fs-4);
+    await document.fonts.load('34px Hafs');set(fs);track()},
+ 4(){m.className='story';let i=at;
+    const show=()=>{const e=i==N;m.innerHTML=`<div id="segs">${pages().map(k=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`+(e?end():img(i))+
+      `<button class="tap" style="right:0" aria-label="الصفحة السابقة"></button>`+(e?'':`<button class="tap" style="left:0" aria-label="الصفحة التالية"></button>`)+
+      (store.get('hint')||e?'':'<div class="hint"><span>اضغط على اليسار للصفحة التالية</span></div>');
+      if(!e){mark(i);if(i<N-1)new Image().src=`p/${String(first+i+1).padStart(3,0)}.webp`}
+      const [p,n]=m.querySelectorAll('.tap');p.onclick=()=>go(-1);if(n)n.onclick=()=>go(1)};
+    const go=s=>{store.set('hint',1);i=clamp(i+s,0,N);show()};
+    onkeydown=e=>{if(e.key=='ArrowLeft')go(1);if(e.key=='ArrowRight')go(-1)};show()},
+ 5(){const names=['الفجر','الظهر','العصر','المغرب','العشاء'];const cut=k=>Math.round(k*N/5);
+    const home=()=>{m.onscroll=null;m.className='';const done=store.get('pr'+day,[]);const nx=[0,1,2,3,4].find(k=>!done.includes(k));
+      const c=done.reduce((s,k)=>s+cut(k+1)-cut(k),0);$('#count').textContent=`${c} من ${N}`;$('#bar i').style.width=c/N*100+'%';
+      m.innerHTML=`<div class="home"><h1>${nx==null?'كمّلت ورد اليوم':`${Math.round(N/5)} صفحات مع كل صلاة`}</h1><p>${nx==null?'ما شاء الله، كل الصلوات مقروءة.':'خمس دقايق بعد كل صلاة، وبآخر اليوم بتكون خلّصت الورد كله.'}</p>`+
+       names.map((n,k)=>`<button class="pray ${k===nx?'next':''}" data-k="${k}"><span><b>${n}</b><small>صفحات ${first+cut(k)} إلى ${first+cut(k+1)-1}</small></span><em>${done.includes(k)?'تمّت ✓':k===nx?'ابدأ':''}</em></button>`).join('')+
+       (nx==null?'<div class="end" style="padding:16px"><button class="big" onclick="finish()">خلّصت</button></div>':'')+'</div>';
+      m.scrollTop=0;m.querySelectorAll('.pray').forEach(b=>b.onclick=()=>open(+b.dataset.k))};
+    const open=k=>{m.className='flow';const a=cut(k),b=cut(k+1);
+      m.innerHTML=pages(a,b).map(img).join('')+`<section class="end"><h2>خلّصت ورد ${names[k]}</h2><button class="big">تمّ</button><button class="pill">رجوع بدون تعليم</button></section>`;
+      const resume=at>=a&&at<b?at:a;m.scrollTop=0;jump(resume);mark(resume);track();
+      const [y,n]=m.querySelectorAll('.end button');n.onclick=home;
+      y.onclick=()=>{const d=[...new Set([...store.get('pr'+day,[]),k])];store.set('pr'+day,d);home();if(d.length==5)finish()}};
+    home()}
+};
+
+function finish(){
+  const done=[...new Set([...store.get('done',[]),day])];store.set('done',done);
+  const total=done.reduce((s,d)=>s+span(d),0), D=$('#fin');
+  D.querySelector('h2').textContent=FINISH[day-1];
+  D.querySelector('p').textContent=total==604?'ختمت القرآن كله، 604 صفحات. تقبّل الله منك.':`قرأت ${total} صفحة من 604. ${day<DAYS?'موعدنا بكرا.':''}`;
+  D.querySelector('button').onclick=()=>D.close();D.showModal();fx(D.querySelector('canvas'),D,day%4);
+}
+// four different celebrations, rotating by day; stars are eight-pointed
+function fx(c,D,kind){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,R=Math.random;
+  const P=Array.from({length:70},()=>{const a=R()*6.3,s=1+R()*5;return{x:kind==2?W/2:R()*W,y:kind==0?-R()*H:kind==1?H+R()*H:kind==2?H/2:R()*H,vx:kind==2?Math.cos(a)*s:(R()-.5)*.5,vy:kind==0?1+R()*2:kind==1?-.8-R()*1.6:kind==2?Math.sin(a)*s:0,r:3+R()*7,t:R()*6}});
+  const star=(X,Y,r,a)=>{x.beginPath();for(let k=0;k<16;k++){const q=k%2?r*.72:r;x.lineTo(X+q*Math.cos(a+k*Math.PI/8),Y+q*Math.sin(a+k*Math.PI/8))}x.fill()};
+  (function f(){if(!D.open)return;x.clearRect(0,0,W,H);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.t+=.03;
+    if(kind==0&&p.y>H)p.y=-10;if(kind==1&&p.y<-10)p.y=H+10;if(kind==2&&(p.x<0||p.x>W||p.y<0||p.y>H)){p.x=W/2;p.y=H/2}
+    x.globalAlpha=.25+.45*Math.abs(Math.sin(p.t));x.fillStyle=p.r>6?'#f0cd7a':'#8fd0a8';
+    if(kind==1||kind==3){x.beginPath();x.arc(p.x,p.y,p.r*.7,0,7);x.fill()}else star(p.x,p.y,p.r,p.t*.4)}requestAnimationFrame(f)})();
+}
+mark(at);views[V]();
+// keep the screen on while reading
+const awake=()=>document.visibilityState=='visible'&&navigator.wakeLock?.request('screen').catch(()=>{});
+awake();document.addEventListener('visibilitychange',awake);
+</script>
+</body>
+</html>
