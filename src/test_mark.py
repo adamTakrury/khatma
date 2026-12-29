@@ -14,7 +14,13 @@ with sync_playwright() as p:
     open_("2026-12-30T05:00:00Z"); g.tap("#go"); g.wait_for_timeout(600); nxt(5); assert "صفحة 6" in cnt()
     for v in ((360,560),(700,360),(360,780)): g.set_viewport_size({"width":v[0],"height":v[1]}); g.wait_for_timeout(600); assert "صفحة 6" in cnt(),("turning lost the page",v,cnt())
     open_("2026-12-30T09:00:00Z"); assert "صفحة 6" in g.inner_text("#go"); g.tap("#go"); g.wait_for_timeout(600); assert "صفحة 6" in cnt()
-    g.tap("#save"); assert "صفحة 6" in g.inner_text("#toast"); g.wait_for_timeout(200); g.screenshot(path=S/"mark.png"); nxt(3)
+    g.tap("#save"); assert "صفحة 6" in g.inner_text("#toast"); g.wait_for_timeout(200); g.screenshot(path=S/"mark.png"); assert not g.locator("#tomark").is_visible(); nxt(3)
+    # the go-to-mark button: other page, scroll view, large text, other day, hidden with the bars; the mark can still be moved
+    assert "صفحة 6" in g.inner_text("#tomark"); g.screenshot(path=S/"tomark.png"); r=g.evaluate("[m.querySelector('[data-i=\"8\"] img').getBoundingClientRect().bottom,m.getBoundingClientRect().bottom]"); assert r[0]<=r[1]+1,("page cut",r)
+    def back(): g.tap("#tomark"); g.wait_for_timeout(900); assert "صفحة 6" in cnt(),cnt(); assert not g.locator("#tomark").is_visible() and g.locator("#save.on").count()==1
+    back(); nxt(2); g.tap("#view"); g.wait_for_timeout(600); back(); g.tap("#view"); g.wait_for_timeout(500); nxt(1); g.tap("#plus"); g.wait_for_timeout(900); back(); g.tap("#page"); g.wait_for_timeout(500)
+    g.select_option("#day","3"); g.wait_for_timeout(600); back(); nxt(1); g.touchscreen.tap(180,300); g.wait_for_timeout(300); assert not g.locator("#tomark").is_visible(); g.touchscreen.tap(180,300); g.wait_for_timeout(300)
+    g.tap("#save"); assert not g.locator("#tomark").is_visible(); g.tap("#prev"); g.wait_for_timeout(700); assert "صفحة 7" in g.inner_text("#tomark"); g.tap("#save"); assert "صفحة 6" in g.inner_text("#toast"); nxt(3)
     open_("2026-12-31T05:00:00Z"); g.screenshot(path=S/"mark2.png"); assert "علامتك، صفحة 6" in g.inner_text("#go") and "ورد اليوم" in g.inner_text("#now")
     g.tap("#go"); g.wait_for_timeout(700); assert "صفحة 6" in cnt() and g.locator("#save.on").count()==1
     open_("2026-12-31T06:00:00Z"); g.tap("#now"); g.wait_for_timeout(600); assert "صفحة 16" in cnt()
