@@ -29,6 +29,8 @@ try:
     assert g.locator("#fin").is_visible() and "15 صفحة" in g.inner_text("#fin p")
     g=page("?d=40&v=1"); assert g.locator(".pg").count()==19 and "604" in g.locator(".pg .num").last.inner_text()
     g=page("?v=99"); assert g.locator(".pray").count()==5
+    g=page("?d=1"); g.wait_for_selector("[data-offline=ready]",timeout=60000); g.context.set_offline(True); n=len(errs)
+    g.goto(base+"?d=2"); g.wait_for_timeout(800); assert g.locator(".pg").count()==15 and g.evaluate("m.querySelector('img').naturalWidth")==1260,"offline"; g.screenshot(path=S/"offline.png"); del errs[n:]
     g=page("pick.html"); g.screenshot(path=S/"pick.png")
     o=b.new_page(viewport={"width":1200,"height":630}); o.goto((R/"src/og.html").as_uri()); o.wait_for_load_state("networkidle"); o.screenshot(path=R/"og.png")
     assert not errs,errs; print("all ok")

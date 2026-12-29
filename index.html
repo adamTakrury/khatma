@@ -76,7 +76,7 @@ dialog .big{background:#f0cd7a;color:#1a1405}
 <dialog id="fin"><div><canvas></canvas><h2></h2><p></p><button class="big">الحمد لله</button></div></dialog>
 <script src="finish.js"></script>
 <script>
-const DEFAULT_V=5, DAYS=40, START=Date.UTC(2026,11,30);
+const DEFAULT_V=1, DAYS=40, START=Date.UTC(2026,11,30);
 const $=s=>document.querySelector(s), q=new URLSearchParams(location.search), m=$('#m');
 const store={get(k,d){try{return JSON.parse(localStorage['kh-'+k])}catch{return d}},set(k,v){try{localStorage['kh-'+k]=JSON.stringify(v)}catch{}}};
 const now=new Date(), today=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-START)/864e5)+1;
@@ -155,6 +155,12 @@ function fx(c,D,kind){
     if(kind==1||kind==3){x.beginPath();x.arc(p.x,p.y,p.r*.7,0,7);x.fill()}else star(p.x,p.y,p.r,p.t*.4)}requestAnimationFrame(f)})();
 }
 mark(at);views[V]();
+// save today's and tomorrow's pages, so both open without internet
+navigator.serviceWorker?.register('sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{
+  const c=await caches.open('khatma-1'),to=Math.min(604,last+(day==DAYS-1?19:15));
+  for(let p=first;p<=to;p++){const u=`p/${String(p).padStart(3,0)}.webp`;if(!await c.match(u))await c.add(u)}
+  document.body.dataset.offline='ready';
+}).catch(()=>{});
 // keep the screen on while reading
 const awake=()=>document.visibilityState=='visible'&&navigator.wakeLock?.request('screen').catch(()=>{});
 awake();document.addEventListener('visibilitychange',awake);
