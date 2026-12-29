@@ -33,7 +33,7 @@ main{flex:1;min-height:0;overflow:auto;position:relative;-webkit-overflow-scroll
 .swipe::-webkit-scrollbar{display:none}
 .swipe>*{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;height:100%;overflow-y:auto}
 .swipe .pg,.story .pg{display:flex;flex-direction:column;align-items:center;justify-content:center}
-.swipe .pg img,.story .pg img{width:auto;max-width:100%;height:auto;max-height:calc(100% - 34px);padding:4px 6px 0}
+.swipe .pg img,.story .pg img{width:min(100%,calc((100dvh - 118px)*.618));flex:none}
 /* 2 scroll, 5 prayers */
 .flow .pg{max-width:640px;margin:auto;padding:6px 4px 0}
 .flow .pg+.pg{border-top:1px solid var(--line)}
