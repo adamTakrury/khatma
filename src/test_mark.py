@@ -19,16 +19,20 @@ with sync_playwright() as p:
     assert "صفحة 6" in g.inner_text("#tomark"); g.screenshot(path=S/"tomark.png"); r=g.evaluate("[m.querySelector('[data-i=\"8\"] img').getBoundingClientRect().bottom,m.getBoundingClientRect().bottom]"); assert r[0]<=r[1]+1,("page cut",r)
     def back(): g.tap("#tomark"); g.wait_for_timeout(900); assert "صفحة 6" in cnt(),cnt(); assert not g.locator("#tomark").is_visible() and g.locator("#save.on").count()==1
     back(); nxt(2); g.tap("#view"); g.wait_for_timeout(600); back(); g.tap("#view"); g.wait_for_timeout(500); nxt(1); g.tap("#plus"); g.wait_for_timeout(900); back(); g.tap("#page"); g.wait_for_timeout(500)
-    g.select_option("#day","3"); g.wait_for_timeout(600); back(); nxt(1); g.touchscreen.tap(180,300); g.wait_for_timeout(300); assert not g.locator("#tomark").is_visible(); g.touchscreen.tap(180,300); g.wait_for_timeout(300)
+    g.select_option("#day","3"); g.wait_for_timeout(600); back(); nxt(1); g.touchscreen.tap(180,300); g.wait_for_timeout(300); assert not g.locator("#tomark").is_visible() and "بترجع الأزرار" in g.inner_text("#toast"); g.screenshot(path=S/"hint.png"); g.touchscreen.tap(180,300); g.wait_for_timeout(300)
     g.tap("#save"); assert not g.locator("#tomark").is_visible(); g.tap("#prev"); g.wait_for_timeout(700); assert "صفحة 7" in g.inner_text("#tomark"); g.tap("#save"); assert "صفحة 6" in g.inner_text("#toast"); nxt(3)
     open_("2026-12-31T05:00:00Z"); g.screenshot(path=S/"mark2.png"); assert "علامتك، صفحة 6" in g.inner_text("#go") and "ورد اليوم" in g.inner_text("#now")
     g.tap("#go"); g.wait_for_timeout(700); assert "صفحة 6" in cnt() and g.locator("#save.on").count()==1
     open_("2026-12-31T06:00:00Z"); g.tap("#now"); g.wait_for_timeout(600); assert "صفحة 16" in cnt()
     g.evaluate("setDay(1);finish()"); open_("2026-12-31T07:00:00Z"); assert "علامتك" not in g.inner_text("#go")
     assert not errs,errs
+    g.tap("#go"); g.wait_for_timeout(500)
     for w in (320,360): 
         g.set_viewport_size({"width":w,"height":640}); g.wait_for_timeout(500)
         assert g.evaluate("[...document.querySelectorAll('#nav button')].every(e=>e.scrollWidth<=e.clientWidth+1)"),("button text cut",w)
+        g.evaluate("setDay(todayN())"); q=g.evaluate("[...document.querySelectorAll('header>*')].filter(e=>e.offsetWidth).map(e=>e.getBoundingClientRect()).map(r=>[r.left,r.right]).sort((a,b)=>a[0]-b[0])"); assert q[0][0]>=0 and q[-1][1]<=w and all(a[1]<=b[0] for a,b in zip(q,q[1:])),("header crowded",w,q); g.wait_for_timeout(300); g.screenshot(path=S/f"head{w}.png")
+    with g.expect_download() as dl: g.tap("#pdf")
+    assert dl.value.suggested_filename.startswith("khatma-day-")
     b.close()
     # forced dark, also as a browser that ignores the page's own colour-scheme declaration
     for ignore in (False,True):

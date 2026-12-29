@@ -31,6 +31,7 @@ header select option{color:#111;background:#fff}
 [hidden]{display:none!important}
 #count b{display:block;color:var(--ink);font-size:18px;line-height:1.25}#count small{font-size:13px}
 #count{white-space:nowrap;line-height:1.3;text-align:center;margin-inline-start:auto;color:var(--soft);font-size:15px;margin-inline-end:auto;font-variant-numeric:tabular-nums}
+#pdf{padding:0 11px;white-space:nowrap}#pdf svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .pill{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--card);cursor:pointer;font-size:15px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 #bar{display:flex;gap:3px;padding:5px 8px;background:var(--bar)}#bar i{flex:1;height:6px;border-radius:3px;background:var(--line);opacity:.55}#bar i.on{background:var(--acc);opacity:1}
 #bar i.next{animation:want 1.6s ease-in-out infinite}@keyframes want{50%{background:var(--acc);opacity:.9}}@media(prefers-reduced-motion:reduce){#bar i.next{animation:none;outline:1px solid var(--acc)}}
@@ -41,7 +42,7 @@ main{flex:1;min-height:0;overflow:auto;position:relative;-webkit-overflow-scroll
 #nav{display:flex;gap:4px;padding:5px 8px;padding-bottom:max(5px,env(safe-area-inset-bottom));background:var(--bar);border-top:1px solid var(--line)}
 #nav button{flex:1;min-height:50px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:600;line-height:1.3;white-space:nowrap;min-width:0;padding:0}
 #nav #save.on{background:#ffd166;border-color:#b8860b;color:#000}#nav #save.on svg{fill:#000}
-#toast{position:fixed;inset:auto 16px calc(84px + env(safe-area-inset-bottom));z-index:8;margin:auto;width:fit-content;max-width:92%;background:#08251a;color:#fff6dc;border:1px solid #f0cd7a;border-radius:16px;padding:12px 20px;font-weight:600;text-align:center;line-height:1.6}#toast:empty{display:none}
+#toast{position:fixed;inset:auto 16px calc(84px + env(safe-area-inset-bottom));z-index:8;margin:auto;width:fit-content;max-width:92%;background:#08251a;color:#fff6dc;border:1px solid #f0cd7a;border-radius:16px;padding:12px 20px;font-weight:600;text-align:center;line-height:1.6}#toast:empty{display:none}.full #toast{bottom:10px;font-size:14px;padding:8px 16px}
 #nav #next{background:var(--acc);border-color:var(--acc);color:var(--on)}
 #nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #nav button:disabled{opacity:.4}
@@ -94,7 +95,7 @@ dialog .big{background:#f0cd7a;color:#1a1405}
 <body>
 <header>
   <select id="day" aria-label="اختيار اليوم"></select><span id="count" aria-live="off"></span>
-  <a class="pill" id="pdf">PDF</a><button class="pill" id="page" hidden>المصحف</button><button class="pill" id="back" hidden>لورد اليوم</button>
+  <a class="pill" id="pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>حمّل PDF</a><button class="pill" id="page" hidden>المصحف</button><button class="pill" id="back" hidden>لورد اليوم</button>
 </header>
 <div id="bar" aria-hidden="true"></div>
 <main id="m" tabindex="-1"></main>
@@ -104,7 +105,7 @@ dialog .big{background:#f0cd7a;color:#1a1405}
   <button id="view" class="pp"></button>
   <button id="mode"></button>
   <button id="plus" class="pp" aria-label="تكبير الخط"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>كبّر</span></button>
-  <button id="save" class="pp"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4.5-6 4.5z"/></svg><span>علّم</span></button>
+  <button id="save" class="pp"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4.5-6 4.5z"/></svg><span>احفظ</span></button>
   <button id="next" class="pp"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>التالية</span></button>
 </nav>
 <div id="toast" role="status"></div>
@@ -146,7 +147,7 @@ const segs=n=>$('#bar').innerHTML=pages().map(k=>`<i class="${k<n?'on':k==n?'nex
 const left=n=>n==0?'آخر صفحة، وبتكمّل الورد':n==1?'ضايل صفحة وحدة بس':n==2?'ضايل صفحتين':n<11?`ضايل ${n} صفحات`:`ضايل ${n} صفحة`;
 const num=i=>`<div class="num">${i+1} من ${N} · ${left(N-1-i)}</div>`;
 const saved=()=>{const p=store.get('mark',0);return p>=1&&p<=604?{p,d:Math.min(DAYS,Math.ceil(p/15))}:null};
-const ribbon=()=>{const on=saved()?.p===first+at;$('#save').classList.toggle('on',on);$('#save').setAttribute('aria-pressed',on);$('#save span').textContent=on?'معلّمة':'علّم';
+const ribbon=()=>{const on=saved()?.p===first+at;$('#save').classList.toggle('on',on);$('#save').setAttribute('aria-pressed',on);$('#save span').textContent=on?'محفوظة':'احفظ';
   const p=saved()?.p,b=$('#tomark'),h=!p||on||V>3;$('#tomark span').textContent=`انتقل إلى العلامة، صفحة ${p}`;if(b.hidden!=h){b.hidden=h;fit()}};
 const goMark=()=>{const b=saved();store.set('at'+b.d,b.p-(b.d-1)*15-1);setDay(b.d)};$('#tomark').onclick=goMark;
 let bye;const toast=t=>{$('#toast').textContent=t;clearTimeout(bye);bye=setTimeout(()=>$('#toast').textContent='',2600)};
@@ -161,7 +162,7 @@ function fit(){if(!m.matches('.swipe,.story')||innerHeight<=500){m.querySelector
   m.querySelectorAll('.pg img').forEach(i=>{if(!i.naturalWidth)return;const k=i.naturalHeight/i.naturalWidth,W=Math.min(w,h/(k*.94)),H=Math.min(h,W*k*1.07);i.style.cssText=`width:${W}px;height:${H}px`})}
 m.addEventListener('load',fit,true);
 // a tap on the page hides or shows the bars
-m.addEventListener('click',e=>{if(V<4&&e.target.closest('.pg')){const k=at;document.body.classList.toggle('full');fit();jump(k)}});
+m.addEventListener('click',e=>{if(V<4&&e.target.closest('.pg')){const k=at;const f=document.body.classList.toggle('full');fit();jump(k);toast(f?'اضغط على الصفحة مرة ثانية وبترجع الأزرار':'')}});
 const end=()=>`<section class="end"><h2>وصلت لآخر ورد اليوم</h2><p>${N} صفحة، من ${first} إلى ${last}</p><button class="big" onclick="finish()">خلّصت</button></section>`;
 let tick;
 function track(){m.onscroll=()=>{tick||=requestAnimationFrame(()=>{tick=0;const r=m.getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)?.closest('[data-i]');if(e&&!hold)mark(+e.dataset.i)})}}
