@@ -30,7 +30,7 @@ with sync_playwright() as p:
     for w in (320,360): 
         g.set_viewport_size({"width":w,"height":640}); g.wait_for_timeout(500)
         assert g.evaluate("[...document.querySelectorAll('#nav button')].every(e=>e.scrollWidth<=e.clientWidth+1)"),("button text cut",w)
-        g.evaluate("setDay(todayN())"); q=g.evaluate("[...document.querySelectorAll('header>*')].filter(e=>e.offsetWidth).map(e=>e.getBoundingClientRect()).map(r=>[r.left,r.right]).sort((a,b)=>a[0]-b[0])"); assert q[0][0]>=0 and q[-1][1]<=w and all(a[1]<=b[0] for a,b in zip(q,q[1:])),("header crowded",w,q); g.wait_for_timeout(300); g.screenshot(path=S/f"head{w}.png")
+        g.evaluate("setDay(todayN())"); q=g.evaluate("[...document.querySelectorAll('header>*')].filter(e=>e.offsetWidth).map(e=>e.getBoundingClientRect()).map(r=>[r.left,r.right]).sort((a,b)=>a[0]-b[0])"); assert q[0][0]>=0 and q[-1][1]<=w and all(a[1]<=b[0] for a,b in zip(q,q[1:])),("header crowded",w,q); assert g.evaluate("(e=>e.scrollWidth<=e.clientWidth)(document.querySelector('#pdf'))"),("pdf text cut",w); g.wait_for_timeout(300); g.screenshot(path=S/f"head{w}.png")
     with g.expect_download() as dl: g.tap("#pdf")
     assert dl.value.suggested_filename.startswith("khatma-day-")
     b.close()
