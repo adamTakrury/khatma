@@ -85,9 +85,14 @@ main{flex:1;min-height:0;overflow:auto;position:relative;-webkit-overflow-scroll
 #inst,.ghost{color:#fff6dc;background:none;border:1px solid #4d7a63;border-radius:24px;min-height:48px;padding:8px 22px;font-size:16px;cursor:pointer}
 #tip{font-size:16px!important;max-width:22em}
 dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#08251a;color:#fff6dc}
-dialog>div{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:28px;text-align:center}
-dialog canvas{position:absolute;inset:0;width:100%;height:100%}dialog>div>*:not(canvas){position:relative}
+dialog>div{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:18px;padding:24px;text-align:center;overflow:auto}
+dialog canvas{pointer-events:none;position:absolute;inset:0;width:100%;height:100%}dialog>div>*:not(canvas){position:relative}
 dialog h2{font-size:clamp(28px,8vw,44px);line-height:1.5;color:#f0cd7a;text-wrap:balance;max-width:16em}
+.lock{display:flex;flex-direction:column;align-items:center;gap:8px;border:1px solid #f0cd7a66;border-radius:22px;padding:14px 18px;width:min(100%,340px);flex:none}
+.lock svg,#start .lock svg{width:34px;height:34px;fill:none;stroke:#f0cd7a;stroke-width:2;stroke-linecap:round}.lock b{font-size:16px}
+.cd{display:flex;gap:18px}.cd span{font-size:13px;min-width:54px}.cd i{display:block;font-style:normal;font-weight:700;font-size:36px;line-height:1.2;color:#f0cd7a;font-variant-numeric:tabular-nums}
+.lock q{font-family:Hafs,serif;font-size:23px;line-height:1.8;quotes:"«" "»";text-wrap:balance}.lock small{font-size:13px;opacity:.85}
+@media(max-height:620px){dialog>div{gap:10px!important;padding:14px!important}dialog h2{font-size:24px!important}.lock{padding:8px 14px;gap:4px}.lock q{font-size:20px}}
 dialog p{font-size:18px;line-height:1.7}
 dialog .big{background:#f0cd7a;color:#1a1405}
 @media(max-height:500px){.swipe .pg{justify-content:flex-start}.swipe .pg img{width:min(100%,680px)}#nav button{min-height:44px;flex-direction:row;gap:6px}}
@@ -112,10 +117,10 @@ dialog .big{background:#f0cd7a;color:#1a1405}
 <div id="toast" role="status"></div>
 <section id="start">
   <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M62 8A44 44 0 1 0 92 62 36 36 0 1 1 62 8Z" fill="#f0cd7a"/></svg>
-  <h1>ختمة حتى رمضان</h1><p id="when"></p><p id="what"></p>
+  <h1>ختمة حتى رمضان</h1><p id="when"></p><p id="what"></p><div class="lock" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="4.5" y="11" width="15" height="10" rx="2.5"/></svg><b>ورد بكرا بينفتح بعد</b><div class="cd" dir="ltr" role="timer"><span><i></i>ساعة</span><span><i></i>دقيقة</span><span><i></i>ثانية</span></div></div>
   <button class="big" id="go"></button><button class="ghost" id="now" hidden></button><button class="ghost" id="yest" hidden></button><button id="inst" hidden>تثبيت على الشاشة الرئيسية</button><p id="tip" role="status">اضغط على الصفحة لتكبيرها على كل الشاشة</p>
 </section>
-<dialog id="fin"><div><canvas></canvas><h2></h2><p></p><button class="big">الحمد لله</button></div></dialog>
+<dialog id="fin"><div><canvas></canvas><h2></h2><p></p><div class="lock" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="4.5" y="11" width="15" height="10" rx="2.5"/></svg><b>ورد بكرا بينفتح بعد</b><div class="cd" dir="ltr" role="timer"><span><i></i>ساعة</span><span><i></i>دقيقة</span><span><i></i>ثانية</span></div><q>أَحَبُّ الأَعْمَالِ إِلَى اللهِ تَعَالَى أَدْوَمُهَا وَإِنْ قَلَّ</q><small>قال رسول الله ﷺ · صحيح مسلم</small></div><button class="big">الحمد لله</button></div></dialog>
 <script src="finish.js"></script>
 <script>
 const DEFAULT_V=1, DAYS=40, START=Date.UTC(2026,11,30);
@@ -134,7 +139,7 @@ const span=d=>d==DAYS?19:15, pages=(a=0,b=N)=>Array.from({length:b-a},(_,i)=>a+i
 $('#day').innerHTML=Array.from({length:DAYS},(_,i)=>`<option value="${i+1}">اليوم ${i+1} · ${dateOf(i+1).getUTCDate()}.${dateOf(i+1).getUTCMonth()+1}</option>`).join('');
 $('#day').onchange=e=>setDay(+e.target.value);$('#back').onclick=()=>setDay(todayN());
 function load(d){day=d;first=(d-1)*15+1;last=d==DAYS?604:d*15;N=last-first+1;at=clamp(store.get('at'+d,0),0,N-1);
-  $('#day').value=d;$('#pdf').href=`pdf/khatma-day-${String(d).padStart(2,0)}.pdf`;}
+  [...$('#day').options].forEach((o,i)=>{o.disabled=i+1>Math.max(todayN(),d)});$('#day').value=d;$('#pdf').href=`pdf/khatma-day-${String(d).padStart(2,0)}.pdf`;}
 function setDay(d){m.onscroll=onkeydown=null;load(d);q.delete('d');if(d!=todayN())q.set('d',d);history.replaceState(0,'',location.pathname+(q.size?'?'+q:''));bar();mark(at);views[V]();fit()}
 const ic=d=>`<svg viewBox="0 0 24 24">${d}</svg>`, ICON={
   moon:ic('<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>'),
@@ -206,7 +211,7 @@ function finish(){
   const done=[...new Set([...store.get('done',[]),day])];store.set('done',done);if(saved()?.d===day)store.set('mark',0),ribbon();
   const total=done.reduce((s,d)=>s+span(d),0), D=$('#fin');
   D.querySelector('h2').textContent=FINISH[day-1];
-  D.querySelector('p').textContent=total==604?'ختمت القرآن كله، 604 صفحات. تقبّل الله منك.':`قرأت ${total} صفحة من 604. ${day<todayN()?'ضايل ورد اليوم.':day<DAYS?'موعدنا بكرا.':''}`;
+  D.querySelector('p').textContent=total==604?'ختمت القرآن كله، 604 صفحات. تقبّل الله منك.':`قرأت ${total} صفحة من 604. ${day<todayN()?'ضايل ورد اليوم.':''}`;lock(D,day==todayN());
   const late=day<todayN(),B=D.querySelector('button');B.textContent=late?'يلا على ورد اليوم':'الحمد لله';B.onclick=()=>{D.close();if(late)setDay(todayN())};D.showModal();fx(D.querySelector('canvas'),D,day%4);
 }
 // four different celebrations, rotating by day; stars are eight-pointed
@@ -240,10 +245,15 @@ const app=matchMedia('(display-mode: fullscreen),(display-mode: standalone)').ma
 $('#start').hidden=!!app;
 const enter=()=>{document.documentElement.requestFullscreen?.({navigationUI:'hide'}).catch(()=>{});$('#start').hidden=true;m.focus({preventScroll:true});awake()};
 const finished=d=>store.get('done',[]).includes(d)||store.get('at'+d,0)>=span(d)-1;
-function welcome(){
+// the next portion opens at local midnight of its own date
+const pad=n=>String(n).padStart(2,0), opens=()=>{const t=dateOf(todayN()+1);return new Date(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate())};
+const lock=(e,on)=>{e.querySelector('.lock').hidden=!on||todayN()>=DAYS;tickLock()};
+function tickLock(){const s=Math.max(0,Math.ceil((opens()-Date.now())/1000)),v=[Math.floor(s/3600),Math.floor(s/60)%60,s%60];
+  document.querySelectorAll('.cd').forEach(c=>c.querySelectorAll('i').forEach((i,k)=>i.textContent=pad(v[k])))}
+function welcome(){lock($('#start'),day==todayN()&&store.get('done',[]).includes(day));
   $('#when').textContent=dateOf(day).toLocaleDateString('ar-PS-u-nu-latn',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
   $('#what').textContent=`اليوم ${day} من ${DAYS}\nصفحة ${first} إلى ${last}`;
-  $('#go').textContent=finished(day)?'افتح ورد اليوم':at&&V!=5?`كمّل من صفحة ${first+at}`:'ابدأ ورد اليوم';
+  $('#go').textContent=finished(day)?'اقرأ ورد اليوم كمان مرة':at&&V!=5?`كمّل من صفحة ${first+at}`:'ابدأ ورد اليوم';
   if(day!=todayN())$('#go').textContent=at?`كمّل من صفحة ${first+at}`:'ابدأ القراءة';
   const y=day-1,ya=store.get('at'+y,0);$('#yest').hidden=y<1||day!=todayN();
   $('#yest').textContent=finished(y)?'ارجع لورد مبارح':ya?`كمّل مبارح من صفحة ${(y-1)*15+1+ya}`:'افتح ورد مبارح';
@@ -254,7 +264,9 @@ function welcome(){
     $('#go').textContent=`كمّل من علامتك، صفحة ${b.p}`;$('#go').onclick=()=>{goMark();enter()};$('#yest').hidden=true}}
 welcome();navigator.storage?.persist?.().catch(()=>{});
 // left open overnight: move on to the new day by itself
-let seen=todayN();document.addEventListener('visibilitychange',()=>{const t=todayN();if(document.visibilityState=='visible'&&t!=seen){seen=t;setDay(t);warm();welcome();$('#start').hidden=false}});
+let seen=todayN();const newDay=()=>{const t=todayN();if(t==seen)return;seen=t;$('#fin').close();setDay(t);warm();welcome();$('#start').hidden=false};
+document.addEventListener('visibilitychange',()=>document.visibilityState=='visible'&&newDay());
+setInterval(()=>{if($('#fin').open||!$('#start').hidden){tickLock();newDay()}},1000);
 let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('#inst').hidden=false});
 if(ios)$('#inst').hidden=false;
 $('#inst').onclick=()=>{if(ask){ask.prompt();ask=null;$('#inst').hidden=true}else $('#tip').textContent='من زر المشاركة بالمتصفح، اختار "إضافة إلى الشاشة الرئيسية". بعدها بيفتح مثل تطبيق.'};
