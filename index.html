@@ -89,7 +89,7 @@ dialog>div{position:relative;height:100%;display:flex;flex-direction:column;alig
 dialog canvas{pointer-events:none;position:absolute;inset:0;width:100%;height:100%}dialog>div>*:not(canvas){position:relative}
 dialog h2{font-size:clamp(28px,8vw,44px);line-height:1.5;color:#f0cd7a;text-wrap:balance;max-width:16em}
 .lock{display:flex;flex-direction:column;align-items:center;gap:8px;border:1px solid #f0cd7a66;border-radius:22px;padding:14px 18px;width:min(100%,340px);flex:none}
-.lock svg,#start .lock svg{width:34px;height:34px;fill:none;stroke:#f0cd7a;stroke-width:2;stroke-linecap:round}.lock b{font-size:16px}
+.lock svg{width:34px;height:34px;fill:none;stroke:#f0cd7a;stroke-width:2;stroke-linecap:round}.lock b{font-size:16px}
 .cd{display:flex;gap:18px}.cd span{font-size:13px;min-width:54px}.cd i{display:block;font-style:normal;font-weight:700;font-size:36px;line-height:1.2;color:#f0cd7a;font-variant-numeric:tabular-nums}
 .lock q{font-family:Hafs,serif;font-size:23px;line-height:1.8;quotes:"«" "»";text-wrap:balance}.lock small{font-size:13px;opacity:.85}
 @media(max-height:620px){dialog>div{gap:10px!important;padding:14px!important}dialog h2{font-size:24px!important}.lock{padding:8px 14px;gap:4px}.lock q{font-size:20px}}
@@ -117,7 +117,7 @@ dialog .big{background:#f0cd7a;color:#1a1405}
 <div id="toast" role="status"></div>
 <section id="start">
   <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M62 8A44 44 0 1 0 92 62 36 36 0 1 1 62 8Z" fill="#f0cd7a"/></svg>
-  <h1>ختمة حتى رمضان</h1><p id="when"></p><p id="what"></p><div class="lock" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="4.5" y="11" width="15" height="10" rx="2.5"/></svg><b>ورد بكرا بينفتح بعد</b><div class="cd" dir="ltr" role="timer"><span><i></i>ساعة</span><span><i></i>دقيقة</span><span><i></i>ثانية</span></div></div>
+  <h1>ختمة حتى رمضان</h1><p id="when"></p><p id="what"></p>
   <button class="big" id="go"></button><button class="ghost" id="now" hidden></button><button class="ghost" id="yest" hidden></button><button id="inst" hidden>تثبيت على الشاشة الرئيسية</button><p id="tip" role="status">اضغط على الصفحة لتكبيرها على كل الشاشة</p>
 </section>
 <dialog id="fin"><div><canvas></canvas><h2></h2><p></p><div class="lock" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="4.5" y="11" width="15" height="10" rx="2.5"/></svg><b>ورد بكرا بينفتح بعد</b><div class="cd" dir="ltr" role="timer"><span><i></i>ساعة</span><span><i></i>دقيقة</span><span><i></i>ثانية</span></div><q>أَحَبُّ الأَعْمَالِ إِلَى اللهِ تَعَالَى أَدْوَمُهَا وَإِنْ قَلَّ</q><small>قال رسول الله ﷺ · صحيح مسلم</small></div><button class="big">الحمد لله</button></div></dialog>
@@ -245,12 +245,12 @@ const app=matchMedia('(display-mode: fullscreen),(display-mode: standalone)').ma
 $('#start').hidden=!!app;
 const enter=()=>{document.documentElement.requestFullscreen?.({navigationUI:'hide'}).catch(()=>{});$('#start').hidden=true;m.focus({preventScroll:true});awake()};
 const finished=d=>store.get('done',[]).includes(d)||store.get('at'+d,0)>=span(d)-1;
-// the next portion opens at local midnight of its own date
+// the next portion opens at local midnight. Shown only after finishing today's portion, never before day 1 has begun
 const pad=n=>String(n).padStart(2,0), opens=()=>{const t=dateOf(todayN()+1);return new Date(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate())};
-const lock=(e,on)=>{e.querySelector('.lock').hidden=!on||todayN()>=DAYS;tickLock()};
+const lock=(e,on)=>{e.querySelector('.lock').hidden=!on||todayN()>=DAYS||opens()-Date.now()>864e5;tickLock()};
 function tickLock(){const s=Math.max(0,Math.ceil((opens()-Date.now())/1000)),v=[Math.floor(s/3600),Math.floor(s/60)%60,s%60];
   document.querySelectorAll('.cd').forEach(c=>c.querySelectorAll('i').forEach((i,k)=>i.textContent=pad(v[k])))}
-function welcome(){lock($('#start'),day==todayN()&&store.get('done',[]).includes(day));
+function welcome(){
   $('#when').textContent=dateOf(day).toLocaleDateString('ar-PS-u-nu-latn',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
   $('#what').textContent=`اليوم ${day} من ${DAYS}\nصفحة ${first} إلى ${last}`;
   $('#go').textContent=finished(day)?'اقرأ ورد اليوم كمان مرة':at&&V!=5?`كمّل من صفحة ${first+at}`:'ابدأ ورد اليوم';
