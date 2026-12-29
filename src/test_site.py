@@ -38,6 +38,19 @@ try:
     g=page("?v=99"); assert g.locator(".pray").count()==5
     g=page("?d=1"); g.wait_for_selector("[data-offline=ready]",timeout=60000); g.context.set_offline(True); n=len(errs)
     g.goto(base+"?d=2"); g.wait_for_timeout(800); assert g.locator(".pg").count()==15 and g.evaluate("m.querySelector('img').naturalWidth")>1000,"offline"; g.screenshot(path=S/"offline.png"); del errs[n:]
+    # the one fixed link: day by date, resume, yesterday, overnight
+    c=b.new_context(viewport={"width":360,"height":780},is_mobile=True,has_touch=True,timezone_id="Asia/Jerusalem"); g=c.new_page(); g.on("pageerror",lambda e:errs.append(("days",str(e))))
+    at_time=lambda t:(g.clock.set_fixed_time(t),g.goto(base),g.wait_for_timeout(700))
+    at_time("2026-12-29T19:00:00Z"); assert "اليوم 1 من 40" in g.inner_text("#what") and not g.locator("#yest").is_visible()
+    at_time("2026-12-30T05:00:00Z"); g.tap("#go"); g.wait_for_timeout(500)
+    for _ in range(4): g.tap("#next"); g.wait_for_timeout(800)
+    assert "صفحة 5" in cnt(g),cnt(g)
+    at_time("2026-12-31T05:00:00Z"); print(g.inner_text("#start")); assert "صفحة 16 إلى 30" in g.inner_text("#what") and "من صفحة 5" in g.inner_text("#yest"); g.screenshot(path=S/"day2.png")
+    g.tap("#yest"); g.wait_for_timeout(700); assert "صفحة 5" in cnt(g) and g.locator("#back").is_visible(); g.screenshot(path=S/"yest.png")
+    g.evaluate("finish()"); g.wait_for_timeout(300); g.tap("#fin .big"); g.wait_for_timeout(500); assert "صفحة 16" in cnt(g) and not g.locator("#back").is_visible() and "d=" not in g.url
+    g.select_option("#day","1"); g.wait_for_timeout(500); assert "صفحة 5" in cnt(g); g.tap("#back"); g.wait_for_timeout(500); assert "صفحة 16" in cnt(g)
+    g.clock.set_fixed_time("2026-12-31T22:30:00Z"); g.evaluate("document.dispatchEvent(new Event('visibilitychange'))"); g.wait_for_timeout(300); assert "اليوم 3 من 40" in g.inner_text("#what"),"after local midnight"
+    at_time("2027-02-20T05:00:00Z"); assert "اليوم 40 من 40" in g.inner_text("#what")
     g=page("pick.html"); g.screenshot(path=S/"pick.png")
     o=b.new_page(viewport={"width":1200,"height":630}); o.goto((R/"src/og.html").as_uri()); o.wait_for_load_state("networkidle"); o.screenshot(path=R/"og.png")
     assert not errs,errs; print("all ok")
